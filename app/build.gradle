@@ -32,12 +32,7 @@ java {
     }
 }
 
-application {
-    // Define the main class for the application.
-    mainClass = 'com.fooddelivery.itemservice.App'
-}
-
-tasks.named('test') {
-    // Use JUnit Platform for unit tests.
-    useJUnitPlatform()
+jar {
+    archiveBaseName = 'app'
+    archiveVersion = ''
 }
