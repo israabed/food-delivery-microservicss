@@ -1,8 +1,9 @@
-name: Build Docker Image
+name: Build and Push Docker Image
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -19,21 +20,20 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Grant permission to execute gradlew
-        run: chmod +x gradlew
+      - name: Grant execute permission for gradlew
+        run: chmod +x ./gradlew
 
-      - name: Build JAR file
-        run: ./gradlew bootJar
+      - name: Build JAR
+        run: ./gradlew build
 
       - name: Log in to Docker Hub
         uses: docker/login-action@v2
         with:
-          username: ${{ secrets.DOCKER_ESRAA }}
-          password: ${{ secrets.DOCKER_TOKEN }}
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
 
-      - name: Build and push Docker image
-        uses: docker/build-push-action@v5
-        with:
-          context: .
-          push: true
-          tags: israa25/item-service:latest
+      - name: Build Docker image
+        run: docker build -t israa25/food-delivery-app:latest .
+
+      - name: Push Docker image
+        run: docker push israa25/food-delivery-app:latest
